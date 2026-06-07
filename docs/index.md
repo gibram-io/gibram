@@ -1,12 +1,12 @@
 # GibRAM
 
-**Graph in-Buffer Retrieval & Associative Memory** • **v0.2.0**
+**Graph in-Buffer Retrieval & Associative Memory** • **v0.3.0**
 
 GibRAM is an in-memory knowledge graph server designed for retrieval augmented generation (RAG) workflows. It combines graph storage with vector search so related information stays connected in memory.
 
 ## What is GibRAM?
 
-- **In-Memory & Ephemeral**: Data lives in RAM with configurable time-to-live. Built for short-lived analysis, not persistent storage.
+- **Session-Based with Optional Durability**: Ephemeral mode stays optimized for exploration, while durable mode adds WAL, snapshots, and restart recovery for explicit production deployments.
 - **Graph + Vectors Together**: Stores entities, relationships, and document chunks alongside their embeddings in a unified structure.
 - **Graph-Aware Retrieval**: Supports both semantic search and graph traversal, retrieving context that pure vector search might miss.
 - **Python SDK**: GraphRAG-style workflow for indexing documents and querying with minimal code.
@@ -127,7 +127,7 @@ flowchart TB
 - **Hierarchical Leiden Clustering**: Automatic community detection at multiple levels
 - **Protobuf Protocol**: Efficient binary wire format for production use
 - **Custom Components**: Swap chunkers, extractors, or embedders in Python SDK
-- **Optional Persistence**: WAL + Snapshot for durability (disabled by default)
+- **Optional Durable Mode**: WAL + Snapshot for explicit production restart recovery (disabled by default)
 
 ## System Requirements
 
@@ -140,6 +140,7 @@ flowchart TB
 1. **[Start the server](getting-started/server.md)** - Get GibRAM running locally
 2. **[Index your first documents](getting-started/python-sdk.md)** - Try the Python SDK
 3. **[Configure for production](server/configuration-basics.md)** - Security, TLS, auth
+4. **[Operate Durable Session Store](server/durable-session-store.md)** - WAL, snapshots, recovery, RPO/RTO
 
 ## Support
 
